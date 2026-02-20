@@ -1,0 +1,41 @@
+﻿
+> rebelhood-world@0.0.0 lint
+> eslint .
+
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\App.jsx
+  32:28  error  Error: Cannot access variable before it is declared
+
+`handlePlay` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  30 |   // Listen for related-movie play events dispatched from inside the player
+  31 |   useEffect(() => {
+> 32 |     const handler = (e) => handlePlay(e.detail);
+     |                            ^^^^^^^^^^ `handlePlay` accessed before it is declared
+  33 |     document.addEventListener('playMovie', handler);
+  34 |     return () => document.removeEventListener('playMovie', handler);
+  35 |   }, [handlePlay]);
+
+  35 |   }, [handlePlay]);
+  36 |
+> 37 |   const handlePlay = useCallback((movie) => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |     setCurrentMovie(movie);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |     document.title = `${movie.title} ΓÇö Rebelwood World`;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |   }, []);
+     | ^^^^^^^^^^ `handlePlay` is declared here
+  41 |
+  42 |   const handleClose = useCallback(() => {
+  43 |     setCurrentMovie(null);  react-hooks/immutability
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\components\HomePage.jsx
+  84:11  error  'allGenres' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\components\MoviesPage.jsx
+  10:12  error  'viewMode' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  10:22  error  'setViewMode' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+Γ£û 4 problems (4 errors, 0 warnings)
+

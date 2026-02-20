@@ -1,0 +1,58 @@
+﻿
+> rebelhood-world@0.0.0 lint
+> eslint .
+
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\App.jsx
+  32:28  error  Error: Cannot access variable before it is declared
+
+`handlePlay` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  30 |   // Listen for related-movie play events dispatched from inside the player
+  31 |   useEffect(() => {
+> 32 |     const handler = (e) => handlePlay(e.detail);
+     |                            ^^^^^^^^^^ `handlePlay` accessed before it is declared
+  33 |     document.addEventListener('playMovie', handler);
+  34 |     return () => document.removeEventListener('playMovie', handler);
+  35 |   }, [handlePlay]);
+
+  35 |   }, [handlePlay]);
+  36 |
+> 37 |   const handlePlay = useCallback((movie) => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |     setCurrentMovie(movie);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |     document.title = `${movie.title} ΓÇö Rebelwood World`;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |   }, []);
+     | ^^^^^^^^^^ `handlePlay` is declared here
+  41 |
+  42 |   const handleClose = useCallback(() => {
+  43 |     setCurrentMovie(null);  react-hooks/immutability
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\components\HomePage.jsx
+  84:11  error  'allGenres' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\components\MoviesPage.jsx
+  10:12  error  'viewMode' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u     no-unused-vars
+  10:22  error  'setViewMode' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\LENOVO\OneDrive\Desktop\virutal internship\rebelhood-world\src\components\SearchPage.jsx
+  33:9  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  31 |         else if (sortBy === 'year_new') filtered.sort((a, b) => b.year - a.year);
+  32 |         else if (sortBy === 'year_old') filtered.sort((a, b) => a.year - b.year);
+> 33 |         setResults(filtered);
+     |         ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  34 |     }, [query, activeGenre, activeYear, sortBy]);
+  35 |
+  36 |     return (  react-hooks/set-state-in-effect
+
+Γ£û 5 problems (5 errors, 0 warnings)
+
